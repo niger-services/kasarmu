@@ -12,6 +12,8 @@ for f in racine.iterdir():
 for f in sortie.glob("*.html"):
     page = f.read_text(encoding="utf-8")
     avant = 'property="og:image" content="partage.png"'
+    if f.name == "404.html":
+        continue  # page de redirection, jamais partagée
     if avant not in page:
         sys.exit(f"Image de partage introuvable dans {f.name}")
     f.write_text(page.replace(avant, f'property="og:image" content="{adresse}/partage.png"'), encoding="utf-8")
