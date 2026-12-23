@@ -16,6 +16,9 @@ const ENTREPRISE = {
   nom: "KASARMU", telephone: "+227 91 09 57 42", email: "nigerservices227@gmail.com",
 };
 
+// Code GoatCounter pour compter les visites, par exemple "kasarmu". Vide : rien n'est compté.
+const COMPTEUR = "kasarmu";
+
 const EDITION = {
   numero: 47, annee: 2026, ville: "Zinder", arene: "Arène Langa-Langa",
   debut: "2026-12-22", fin: "2026-12-27",

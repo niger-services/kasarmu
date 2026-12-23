@@ -83,3 +83,25 @@ function afficherContact() {
 }
 
 afficherContact();
+
+// Compteur de visites, sans cookies. Les visites faites en local ne sont pas comptées.
+if (COMPTEUR) {
+  let provenance = null;
+  try { provenance = sessionStorage.getItem("provenance"); sessionStorage.removeItem("provenance"); } catch {}
+  window.goatcounter = {
+    path: location.pathname.replace(/index\.html$/, "").replace(/\/kokowa$/, "/kokowa.html"), title: titrePage,
+    ...(provenance === null ? {} : { referrer: () => provenance }),
+  };
+  const s = document.createElement("script");
+  s.async = true;
+  s.src = "https://gc.zgo.at/count.js";
+  s.dataset.goatcounter = `https://${COMPTEUR}.goatcounter.com/count`;
+  document.head.append(s);
+
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-id], a.bouton[target=_blank]");
+    if (!b) return;
+    const nom = b.dataset.id ? `Vidéo : ${b.dataset.titre}` : `Bouton : ${b.textContent.trim()}`;
+    window.goatcounter.count?.({ path: nom, title: nom, event: true });
+  });
+}
