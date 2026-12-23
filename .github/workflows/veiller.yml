@@ -1,0 +1,27 @@
+name: Chercher le direct Kokowa
+on:
+  schedule:
+    # Pendant le Sabre national. À changer pour la prochaine édition (heure du Niger moins 1 h).
+    - cron: "3/10 6-18 23-27 12 *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write # pour lancer la publication
+
+concurrency:
+  group: veille
+  cancel-in-progress: false
+
+jobs:
+  veiller:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v7
+      - id: recherche
+        run: python3 outils/direct.py veiller "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}"
+      - if: steps.recherche.outputs.nouveau == 'oui'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run publier.yml --ref main

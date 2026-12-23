@@ -57,7 +57,7 @@ function afficherHaut() {
   const now = maintenant();
   const { enCours, prochain } = etat(now);
   // On ne redessine qu'au changement, pour ne pas couper la vidéo.
-  const cle = `${enCours?.debut}|${prochain?.debut}|${jourCle(now)}`;
+  const cle = `${enCours?.debut}|${enCours?.video}|${prochain?.debut}|${jourCle(now)}`;
   if (cle === dernierEtat) return;
   dernierEtat = cle;
   $("#haut").classList.toggle("session", !!enCours);
@@ -71,7 +71,7 @@ function afficherProgramme(now) {
   $("#liste-programme").innerHTML = Object.values(jours).map((cs) => `<li class="${cs.every((c) => now >= new Date(c.fin)) ? "passe" : ""}">
     <h3>${esc(jourTexte(new Date(cs[0].debut)))}</h3>
     ${cs.map((c) => {
-      const fini = now >= new Date(c.fin), live = !fini && now >= new Date(c.debut), id = idYoutube(c.video);
+      const fini = now >= new Date(c.fin), live = !fini && now >= ouverture(c), id = idYoutube(c.video);
       return `<div class="creneau${live ? " live" : ""}">
         <span class="h">${c.confirme ? "" : "vers "}${heure(new Date(c.debut))}</span>
         <strong>${esc(c.titre)}</strong><p>${esc(c.detail)}</p>
@@ -139,3 +139,6 @@ afficherPalmares();
 afficherTitres();
 afficherLutteurs();
 setInterval(afficherHaut, 15000);
+const actualiser = () => chargerDirects().then(afficherHaut);
+actualiser();
+setInterval(actualiser, 60000);

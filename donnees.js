@@ -1,10 +1,9 @@
 /* ============================================================
    TOUT CE QUE TU DOIS METTRE À JOUR EST DANS CE FICHIER.
 
-   1. DIRECT : quand la RTN lance le Kokowa sur YouTube, colle le lien
-      dans "video" du bon créneau :
+   1. DIRECT : rien à faire. Le site trouve seul le direct Kokowa de la RTN.
+      En secours seulement, colle un lien YouTube dans "video" du bon créneau :
          video: "https://www.youtube.com/watch?v=XXXXXXXXXXX"
-      Tant que "video" est vide, le site affiche des boutons vers la RTN.
 
    2. HORAIRES : corrige "debut" et "fin" (heure du Niger, +01:00) et
       mets confirme: true quand l'heure est officielle.
@@ -36,26 +35,26 @@ const CRENEAUX = [
     debut: "2026-12-22T15:38:00+01:00", fin: "2026-12-22T18:30:00+01:00", confirme: true,
     video: "https://www.youtube.com/watch?v=rT7rdJy4x3k" },
   { titre: "1re journée, matin", detail: "Premier groupe de 40 lutteurs",
-    debut: "2026-12-23T08:30:00+01:00", fin: "2026-12-23T12:30:00+01:00", confirme: false,
+    debut: "2026-12-23T08:30:00+01:00", fin: "2026-12-23T13:30:00+01:00", confirme: false,
     video: "https://www.youtube.com/watch?v=RIYomAEHjpw" },
   { titre: "1re journée, après-midi", detail: "Deuxième groupe de 40 lutteurs",
-    debut: "2026-12-23T15:30:00+01:00", fin: "2026-12-23T19:00:00+01:00", confirme: false, video: "" },
+    debut: "2026-12-23T15:30:00+01:00", fin: "2026-12-23T20:00:00+01:00", confirme: false, video: "" },
   { titre: "2e journée, matin", detail: "De 40 à 20 lutteurs",
-    debut: "2026-12-24T08:30:00+01:00", fin: "2026-12-24T12:30:00+01:00", confirme: false, video: "" },
+    debut: "2026-12-24T08:30:00+01:00", fin: "2026-12-24T13:30:00+01:00", confirme: false, video: "" },
   { titre: "2e journée, après-midi", detail: "De 40 à 20 lutteurs",
-    debut: "2026-12-24T15:30:00+01:00", fin: "2026-12-24T19:00:00+01:00", confirme: false, video: "" },
+    debut: "2026-12-24T15:30:00+01:00", fin: "2026-12-24T20:00:00+01:00", confirme: false, video: "" },
   { titre: "3e journée, matin", detail: "De 20 à 10 lutteurs",
-    debut: "2026-12-25T08:30:00+01:00", fin: "2026-12-25T12:30:00+01:00", confirme: false, video: "" },
+    debut: "2026-12-25T08:30:00+01:00", fin: "2026-12-25T13:30:00+01:00", confirme: false, video: "" },
   { titre: "3e journée, après-midi", detail: "De 20 à 10 lutteurs",
-    debut: "2026-12-25T15:30:00+01:00", fin: "2026-12-25T19:00:00+01:00", confirme: false, video: "" },
+    debut: "2026-12-25T15:30:00+01:00", fin: "2026-12-25T20:00:00+01:00", confirme: false, video: "" },
   { titre: "4e journée, matin", detail: "Deux combats pour compléter les quarts",
-    debut: "2026-12-26T08:30:00+01:00", fin: "2026-12-26T12:30:00+01:00", confirme: false, video: "" },
+    debut: "2026-12-26T08:30:00+01:00", fin: "2026-12-26T13:30:00+01:00", confirme: false, video: "" },
   { titre: "Quarts de finale", detail: "De 8 à 4 lutteurs",
-    debut: "2026-12-26T15:30:00+01:00", fin: "2026-12-26T19:00:00+01:00", confirme: false, video: "" },
+    debut: "2026-12-26T15:30:00+01:00", fin: "2026-12-26T20:00:00+01:00", confirme: false, video: "" },
   { titre: "Demi-finales", detail: "De 4 à 2 lutteurs",
-    debut: "2026-12-27T08:30:00+01:00", fin: "2026-12-27T12:30:00+01:00", confirme: false, video: "" },
+    debut: "2026-12-27T08:30:00+01:00", fin: "2026-12-27T13:30:00+01:00", confirme: false, video: "" },
   { titre: "Finale", detail: "Le sacre du Sarkin Kokowa",
-    debut: "2026-12-27T15:30:00+01:00", fin: "2026-12-27T19:00:00+01:00", confirme: false, video: "" },
+    debut: "2026-12-27T15:30:00+01:00", fin: "2026-12-27T20:00:00+01:00", confirme: false, video: "" },
 ];
 
 const RESULTATS = [];

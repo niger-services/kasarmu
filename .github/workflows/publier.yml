@@ -29,6 +29,10 @@ jobs:
       - name: Mettre à jour les actualités
         continue-on-error: true # sinon les derniers titres enregistrés sont gardés
         run: python outils/actus.py
+      - name: Associer le direct Kokowa
+        env:
+          ADRESSE: ${{ steps.pages.outputs.base_url }}
+        run: python outils/direct.py ecrire "$ADRESSE"
       - name: Préparer le site
         env:
           ADRESSE: ${{ steps.pages.outputs.base_url }}

@@ -14,9 +14,31 @@ const heure = (d) => new Intl.DateTimeFormat("fr-FR", { timeZone: ZONE, hour: "2
 const idYoutube = (lien) => (String(lien).match(/(?:v=|youtu\.be\/|\/live\/|\/embed\/)([\w-]{11})/) || [])[1] || "";
 
 function etat(now) {
-  const enCours = CRENEAUX.find((c) => now >= new Date(c.debut) && now < new Date(c.fin));
-  const prochain = CRENEAUX.find((c) => new Date(c.debut) > now);
+  const enCours = CRENEAUX.find((c) => now >= ouverture(c) && now < new Date(c.fin));
+  const prochain = CRENEAUX.find((c) => ouverture(c) > now);
   return { enCours, prochain };
+}
+
+// Une séance s'ouvre à l'heure prévue, ou jusqu'à 90 minutes plus tôt si le direct a déjà commencé.
+function ouverture(c) {
+  const prevu = new Date(c.debut), vu = c.vu && new Date(c.vu);
+  return vu && vu < prevu ? new Date(Math.max(vu, prevu - 90 * 60000)) : prevu;
+}
+
+// Directs trouvés automatiquement sur la chaîne de la RTN (outils/direct.py). Un lien mis à la main reste prioritaire.
+const manuels = new Set(CRENEAUX.filter((c) => c.video).map((c) => c.debut));
+async function chargerDirects() {
+  try {
+    const r = await fetch(`directs.json?t=${Date.now()}`, { cache: "no-store" });
+    if (!r.ok) return;
+    const directs = await r.json();
+    CRENEAUX.forEach((c) => {
+      const d = directs[c.debut];
+      if (!d || manuels.has(c.debut) || !/^[\w-]{11}$/.test(d.video)) return;
+      c.video = `https://www.youtube.com/watch?v=${d.video}`;
+      c.vu = d.vu;
+    });
+  } catch { /* hors connexion : on garde les données déjà chargées */ }
 }
 
 function quand(c, now) {

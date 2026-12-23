@@ -7,7 +7,7 @@ racine = Path(__file__).resolve().parent.parent
 sortie, adresse = Path(sys.argv[1]), sys.argv[2].rstrip("/")
 sortie.mkdir(parents=True, exist_ok=True)
 for f in racine.iterdir():
-    if f.suffix in {".html", ".css", ".js", ".svg", ".png", ".webmanifest"}:
+    if f.suffix in {".html", ".css", ".js", ".svg", ".png", ".webmanifest", ".json"}:
         shutil.copy(f, sortie / f.name)
 for f in sortie.glob("*.html"):
     page = f.read_text(encoding="utf-8")

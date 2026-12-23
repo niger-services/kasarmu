@@ -54,3 +54,6 @@ $("#plus").addEventListener("click", () => {
 afficherEvenement();
 afficherActus();
 setInterval(afficherEvenement, 15000);
+const actualiser = () => chargerDirects().then(afficherEvenement);
+actualiser();
+setInterval(actualiser, 60000);
