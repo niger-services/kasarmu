@@ -6,6 +6,13 @@
 <title>KASARMU | Le Niger, où que vous soyez</title>
 <meta name="description" content="La télévision, la radio, l'actualité et le sport du Niger, réunis pour les Nigériens du pays et de la diaspora.">
 <meta name="theme-color" content="#ffffff">
+<script src="donnees.js?v=9"></script>
+<script>
+  // Tant que le Sabre national n'est pas terminé, le site s'ouvre sur la page Kokowa.
+  // Les liens « Accueil » pointent vers index.html#accueil pour rester sur l'accueil.
+  if (CRENEAUX.some((c) => Date.now() < new Date(c.fin)) && !location.hash
+      && !new URLSearchParams(location.search).has("simuler")) location.replace("kokowa.html");
+</script>
 <link rel="icon" type="image/svg+xml" href="logo.svg">
 <link rel="apple-touch-icon" href="icone-192.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -18,10 +25,10 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap">
 <link rel="stylesheet" href="style.css?v=9">
 </head>
-<body>
+<body id="accueil">
 <header class="entete">
   <div class="cadre">
-    <a class="marque" href="index.html"><img src="logo.svg" alt="" width="47" height="44"><span>KASARMU</span></a>
+    <a class="marque" href="index.html#accueil"><img src="logo.svg" alt="" width="47" height="44"><span>KASARMU</span></a>
     <nav aria-label="Rubriques">
       <a href="#direct">En direct</a><a href="#actualites">Actualités</a><a href="kokowa.html">Kokowa</a>
     </nav>
@@ -69,7 +76,6 @@
 <footer><div class="cadre">
   <p>© 2026 KASARMU. Site indépendant, non affilié à la RTN, à l'ANP ni au Sahel. Les articles et les images appartiennent à leurs éditeurs.</p>
 </div></footer>
-<script src="donnees.js?v=9"></script>
 <script src="actualites.js"></script>
 <script src="commun.js?v=9"></script>
 <script src="accueil.js?v=9"></script>
