@@ -51,6 +51,31 @@ function quand(c, now) {
 const lien = (url, texte, second) => `<a class="bouton${second ? " second" : ""}" href="${url}" target="_blank" rel="noopener">${texte}</a>`;
 const lienPartage = (texte, page = "") => "https://wa.me/?text=" + encodeURIComponent(`${texte} ${new URL(page || ".", location.href).href}`);
 
+const lecteur = (id, titre, demarrer) =>
+  `<div class="lecteur"><iframe src="https://www.youtube-nocookie.com/embed/${id}?rel=0&playsinline=1${demarrer ? "&autoplay=1" : ""}" title="${esc(titre)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>`;
+
+const boutonPartage = () => `<a class="bouton second" href="${lienPartage(`Kokowa ${EDITION.annee} : retransmissions, calendrier et résultats du Sabre national.`, "kokowa.html")}" target="_blank" rel="noopener">Partager sur WhatsApp</a>`;
+
+// Le direct, en grand : sur l'accueil et sur la page Kokowa.
+function vueSession(c, titre = "h1") {
+  const id = idYoutube(c.video);
+  return `<div><p class="etat${id ? " direct" : ""}">${id ? "En direct" : "Session en cours"}</p>
+      <${titre}>Kokowa : ${esc(c.titre)}</${titre}>
+      <p class="chapo">${esc(c.detail)}. ${esc(EDITION.arene)}, ${esc(EDITION.ville)}.</p>
+      ${id ? `<div class="actions">${lien(RTN.teleSahel, "Suivre sur Télé Sahel", true)}${boutonPartage()}</div>` : ""}</div>
+    ${id ? `<div>${lecteur(id, c.titre)}<p class="petit">Images de la Radio Télévision du Niger.</p></div>` : `<div><p class="chapo">La retransmission est assurée par la Radio Télévision du Niger. Choisissez votre chaîne.</p>
+      <div class="actions">${lien(RTN.teleSahel, "Regarder Télé Sahel")}${lien(RTN.talTv, "Regarder Tal TV", true)}</div>
+      <p class="petit">Les chaînes s'ouvrent sur les sites officiels de la RTN.</p></div>`}`;
+}
+
+// Pendant une séance, le menu et l'onglet du navigateur le signalent aussi.
+const titrePage = document.title;
+function signalerDirect(seance) {
+  const enCours = !!seance?.video;
+  document.querySelector('nav a[href="kokowa.html"], nav a[href="#haut"]')?.classList.toggle("en-direct", enCours);
+  document.title = enCours ? `🔴 Kokowa en direct | KASARMU` : titrePage;
+}
+
 function afficherContact() {
   const { telephone, email } = ENTREPRISE;
   $("#coordonnees").innerHTML = `<div><dt>Téléphone</dt><dd><a href="tel:${telephone.replace(/\s/g, "")}">${esc(telephone)}</a></dd></div>

@@ -1,6 +1,6 @@
 """Trouve le direct Kokowa de la RTN et l'associe au bon créneau.
   python outils/direct.py ecrire ADRESSE   crée directs.json pour la publication
-  python outils/direct.py veiller ADRESSE  attend un nouveau direct, puis écrit nouveau=oui dans GITHUB_OUTPUT"""
+  python outils/direct.py veiller ADRESSE  attend un nouveau direct, puis écrit nouveau=oui et suite=oui dans GITHUB_OUTPUT"""
 import json, os, re, sys, time, unicodedata, urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
@@ -73,6 +73,10 @@ def chercher(connus, creneaux):
         print("Flux RTN indisponible :", e)
         return connus
 
+def seance_proche(creneaux, now):
+    """Vrai pendant une séance ou dans les deux heures et demie qui la précèdent."""
+    return any(c["d"] - AVANCE - timedelta(hours=1) <= now <= c["f"] for c in creneaux)
+
 def principal(mode, adresse):
     creneaux = lire_creneaux((RACINE / "donnees.js").read_text(encoding="utf-8"))
     connus = deja_publies(adresse)
@@ -82,18 +86,19 @@ def principal(mode, adresse):
         print(f"{len(res)} direct(s) associé(s).")
         return
     fin = time.monotonic() + ATTENTE
+    sortie = open(os.environ["GITHUB_OUTPUT"], "a")
     while True:
         now = datetime.now(timezone.utc)
-        if not any(c["d"] - AVANCE <= now <= c["f"] for c in creneaux):
+        if not seance_proche(creneaux, now):
             print("Aucune séance en ce moment.")
             return
         if chercher(connus, creneaux) != connus:
             print("Nouveau direct trouvé.")
-            with open(os.environ["GITHUB_OUTPUT"], "a") as s:
-                s.write("nouveau=oui\n")
+            sortie.write("nouveau=oui\nsuite=oui\n")
             return
         if time.monotonic() + 60 > fin:
-            print("Pas encore de direct.")
+            print("Pas de nouveau direct, la veille continue.")
+            sortie.write("suite=oui\n")
             return
         time.sleep(60)
 

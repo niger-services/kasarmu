@@ -16,7 +16,7 @@ concurrency:
 jobs:
   veiller:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 14
     steps:
       - uses: actions/checkout@v7
       - id: recherche
@@ -24,4 +24,10 @@ jobs:
       - if: steps.recherche.outputs.nouveau == 'oui'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh workflow run publier.yml --ref main
+          GH_REPO: ${{ github.repository }}
+        run: gh workflow run publier.yml --ref main && sleep 100 # le temps de publier
+      - if: steps.recherche.outputs.suite == 'oui'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: gh workflow run veiller.yml --ref main # la veille continue jusqu'à la fin des combats

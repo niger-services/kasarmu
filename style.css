@@ -47,10 +47,16 @@ h1 { font-weight: 800; font-stretch: 88%; font-size: clamp(2.7rem, 10.5vw, 5.2re
 
 .session { background: var(--foret); color: #fff; }
 .session .cadre { gap: 22px; padding-block: 26px 36px; }
-.session h1 { font-size: clamp(2rem, 6vw, 3.2rem); }
+.session h1, .session h2 { font-size: clamp(2rem, 6vw, 3.2rem); }
 .session .chapo, .session .petit { color: #cfe3d6; }
 .etat { display: inline-flex; align-items: center; gap: 9px; font-weight: 600; margin-bottom: 10px; }
 .etat::before { content: ""; width: 11px; height: 11px; border-radius: 50%; background: #ff7a2e; }
+
+.etat.direct { background: #d3121f; padding: 6px 14px; border-radius: 6px; font-weight: 700; }
+.etat.direct::before { background: #fff; }
+nav a.en-direct::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 7px; border-radius: 50%; background: #d3121f; }
+@media (prefers-reduced-motion: no-preference) { .etat.direct::before, nav a.en-direct::before { animation: battement 1.6s ease-in-out infinite; } }
+@keyframes battement { 50% { opacity: .35; } }
 
 main > section:not(.haut, .evenement) { padding-block: 64px; }
 h2 { font-weight: 800; font-stretch: 90%; font-size: clamp(1.9rem, 5vw, 2.7rem); line-height: 1.08; letter-spacing: -.01em; }
@@ -109,6 +115,13 @@ dd a { font-weight: 700; font-size: clamp(1.1rem, 4.6vw, 1.6rem); color: var(--v
 footer { padding-block: 28px 44px; font-size: .92rem; color: var(--gris); }
 footer p + p { margin-top: 8px; }
 
+/* Sur téléphone, la vidéo du direct passe avant les boutons. */
+@media (max-width: 899px) {
+  .session .cadre { gap: 14px; }
+  .session .cadre > div:first-child { display: contents; }
+  .session .cadre > div:first-child > * { margin: 0; justify-self: start; }
+  .session .cadre > div:first-child > .actions { order: 3; margin-top: 6px; }
+}
 @media (min-width: 640px) {
   .videos { grid-template-columns: 1fr 1fr; }
   .programme { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px 24px; }

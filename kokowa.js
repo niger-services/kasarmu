@@ -1,19 +1,3 @@
-const lecteur = (id, titre, demarrer) =>
-  `<div class="lecteur"><iframe src="https://www.youtube-nocookie.com/embed/${id}?rel=0&playsinline=1${demarrer ? "&autoplay=1" : ""}" title="${esc(titre)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>`;
-
-const boutonPartage = () => `<a class="bouton second" href="${lienPartage(`Kokowa ${EDITION.annee} : retransmissions, calendrier et résultats du Sabre national.`, "kokowa.html")}" target="_blank" rel="noopener">Partager sur WhatsApp</a>`;
-
-function vueSession(c) {
-  const id = idYoutube(c.video);
-  return `<div><p class="etat">Session en cours</p>
-      <h1>${esc(c.titre)}</h1>
-      <p class="chapo">${esc(c.detail)}. ${esc(EDITION.arene)}, ${esc(EDITION.ville)}.</p>
-      ${id ? `<div class="actions">${lien(RTN.teleSahel, "Suivre sur Télé Sahel", true)}${boutonPartage()}</div>` : ""}</div>
-    ${id ? lecteur(id, c.titre) : `<div><p class="chapo">La retransmission est assurée par la Radio Télévision du Niger. Choisissez votre chaîne.</p>
-      <div class="actions">${lien(RTN.teleSahel, "Regarder Télé Sahel")}${lien(RTN.talTv, "Regarder Tal TV", true)}</div>
-      <p class="petit">Les chaînes s'ouvrent sur les sites officiels de la RTN.</p></div>`}`;
-}
-
 function vueAttente(prochain, now) {
   const p = PROCHAINE_EDITION, [annee, nom, reg] = PALMARES[0];
   const bloc = prochain
@@ -60,6 +44,7 @@ function afficherHaut() {
   const cle = `${enCours?.debut}|${enCours?.video}|${prochain?.debut}|${jourCle(now)}`;
   if (cle === dernierEtat) return;
   dernierEtat = cle;
+  signalerDirect(enCours);
   $("#haut").classList.toggle("session", !!enCours);
   $("#haut-contenu").innerHTML = enCours ? vueSession(enCours) : vueAttente(prochain, now);
   afficherProgramme(now);

@@ -11,19 +11,23 @@ let dernier = null;
 function afficherEvenement() {
   const now = maintenant();
   const { enCours, prochain } = etat(now);
-  const cle = `${enCours?.debut}|${prochain?.debut}|${jourCle(now)}`;
+  const cle = `${enCours?.debut}|${enCours?.video}|${prochain?.debut}|${jourCle(now)}`;
   if (cle === dernier) return;
   dernier = cle;
   const actif = !!(enCours || prochain);
+  signalerDirect(enCours);
+  // Pendant une séance, le direct passe tout en haut de l'accueil et remplace le bandeau.
+  const une = $("#une");
+  une.hidden = !enCours;
+  une.firstElementChild.innerHTML = enCours ? vueSession(enCours, "h2") : "";
   $("#embleme").innerHTML = `<svg viewBox="0 0 128 120" aria-hidden="true"><path d="M12 14h23v92H12zM74 14h31L61 60l44 46H74L35 65V55z"/></svg>
     ${actif ? `<a class="soleil" href="kokowa.html"><img src="https://i.ytimg.com/vi/RIYomAEHjpw/hq1.jpg" alt="Kokowa : l'arène Langa-Langa de Zinder" width="480" height="360"></a>` : `<span class="soleil"></span>`}`;
   const bloc = $("#evenement");
-  bloc.hidden = !actif;
-  if (!actif) return;
+  bloc.hidden = !!enCours || !prochain;
+  if (bloc.hidden) return;
   bloc.firstElementChild.innerHTML = `<div><h2>Kokowa : le Sabre national à ${esc(EDITION.ville)}</h2>
-      <p>${enCours ? `<strong>Session en cours.</strong> ${esc(enCours.titre)}. ${esc(enCours.detail)}.`
-        : `<strong>${esc(quand(prochain, now))}</strong>, heure du Niger. ${esc(prochain.titre)}. ${esc(prochain.detail)}.${prochain.confirme ? "" : " Horaire indicatif."}`}</p></div>
-    <a class="bouton" href="kokowa.html">${enCours ? "Suivre la session" : "Voir le programme"}</a>`;
+      <p><strong>${esc(quand(prochain, now))}</strong>, heure du Niger. ${esc(prochain.titre)}. ${esc(prochain.detail)}.${prochain.confirme ? "" : " Horaire indicatif."}</p></div>
+    <a class="bouton" href="kokowa.html">Voir le programme</a>`;
 }
 
 const PAS = 12;
