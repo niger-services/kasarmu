@@ -1,0 +1,43 @@
+name: Publier KASARMU
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 5-22/3 * * *" # toutes les 3 heures en journée, pour les actualités
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.envoi.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - id: pages
+        uses: actions/configure-pages@v6
+      - name: Mettre à jour les actualités
+        continue-on-error: true # sinon les derniers titres enregistrés sont gardés
+        run: python outils/actus.py
+      - name: Préparer le site
+        env:
+          ADRESSE: ${{ steps.pages.outputs.base_url }}
+        run: python outils/preparer.py _site "$ADRESSE"
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+      - id: envoi
+        uses: actions/deploy-pages@v5

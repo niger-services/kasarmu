@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KASARMU | Le Niger, où que vous soyez</title>
+<meta name="description" content="La télévision, la radio, l'actualité et le sport du Niger, réunis pour les Nigériens du pays et de la diaspora.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<link rel="apple-touch-icon" href="icone-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta property="og:title" content="KASARMU | Le Niger, où que vous soyez">
+<meta property="og:description" content="La télévision, la radio, l'actualité et le sport du Niger, réunis au même endroit.">
+<meta property="og:site_name" content="KASARMU">
+<meta property="og:image" content="partage.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap">
+<link rel="stylesheet" href="style.css?v=7">
+</head>
+<body>
+<header class="entete">
+  <div class="cadre">
+    <a class="marque" href="index.html"><img src="logo.svg" alt="" width="47" height="44"><span>KASARMU</span></a>
+    <nav aria-label="Rubriques">
+      <a href="#direct">En direct</a><a href="#actualites">Actualités</a><a href="kokowa.html">Kokowa</a>
+    </nav>
+    <a class="bouton" href="#contact">Contact</a>
+  </div>
+</header>
+<main>
+  <section id="haut" class="haut"><div class="cadre">
+    <div>
+      <h1>Le Niger, où&nbsp;que vous soyez</h1>
+      <p class="chapo">La télévision, la radio, l'actualité et le sport du pays, réunis au même endroit pour les Nigériens du Niger et de la diaspora.</p>
+      <div class="actions"><a class="bouton" href="#direct">Regarder en direct</a><a class="bouton second" id="partage" target="_blank" rel="noopener">Partager sur WhatsApp</a></div>
+    </div>
+    <div class="embleme" id="embleme"></div>
+  </div></section>
+
+  <section id="evenement" class="evenement" hidden><div class="cadre"></div></section>
+
+  <section id="direct"><div class="cadre">
+    <h2>En direct du Niger</h2>
+    <p class="intro">Les chaînes s'ouvrent sur le site officiel de la Radio Télévision du Niger.</p>
+    <ul id="liste-chaines" class="chaines"></ul>
+  </div></section>
+
+  <section id="actualites" class="clair"><div class="cadre">
+    <h2>Actualités</h2>
+    <p class="intro" id="maj"></p>
+    <div class="filtres" role="group" aria-label="Filtrer les actualités">
+      <button type="button" data-f="tout" aria-pressed="true">Tout</button><button type="button" data-f="sport" aria-pressed="false">Sport</button>
+    </div>
+    <ul id="liste-actus" class="actus"></ul>
+    <button type="button" id="plus" class="bouton second">Afficher plus de titres</button>
+  </div></section>
+
+  <section id="contact"><div class="cadre deux">
+    <div>
+      <h2>Contacter KASARMU</h2>
+      <p class="intro">Pour un partenariat, une information à partager ou une correction à signaler.</p>
+    </div>
+    <dl id="coordonnees"></dl>
+  </div></section>
+</main>
+<footer><div class="cadre">
+  <p>© 2026 KASARMU. Site indépendant, non affilié à la RTN, à l'ANP ni au Sahel. Les articles et les images appartiennent à leurs éditeurs.</p>
+</div></footer>
+<script src="donnees.js?v=7"></script>
+<script src="actualites.js"></script>
+<script src="commun.js?v=7"></script>
+<script src="accueil.js?v=7"></script>
+</body>
+</html>
