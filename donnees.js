@@ -8,8 +8,11 @@
    2. HORAIRES : corrige "debut" et "fin" (heure du Niger, +01:00) et
       mets confirme: true quand l'heure est officielle.
 
-   3. RÉSULTATS : ajoute une ligne dans RESULTATS, par exemple :
-         { jour: "2026-12-23", vainqueur: "Nom", battu: "Nom" },
+   3. RÉSULTATS : chaque tour a son bloc dans RESULTATS, avec une ligne par combat :
+         ["Vainqueur", "Battu", "précision facultative"],
+
+   4. CHAMPION : une fois la finale jouée, remplis CHAMPION et ajoute sa ligne en haut de PALMARES.
+      Pour une nouvelle édition, remets CHAMPION à null.
    ============================================================ */
 
 const ENTREPRISE = {
@@ -22,6 +25,13 @@ const COMPTEUR = "kasarmu";
 const EDITION = {
   numero: 47, annee: 2026, ville: "Zinder", arene: "Arène Langa-Langa",
   debut: "2026-12-22", fin: "2026-12-27",
+};
+
+// Affiché en tête de la page Kokowa, et sur l'accueil jusqu'à la date "accueil".
+const CHAMPION = {
+  nom: "Aïbo Hassane", region: "Maradi", battu: "Zakirou Zakari", accueil: "2027-01-31",
+  texte: "Il remporte son premier Sabre national à l'arène Langa-Langa, avec 25 millions de francs CFA et un cheval. Finaliste malheureux de la 42e édition, il avait aussi gagné la Coupe Airtel Kokowa en 2025 et 2026.",
+  video: "Av4-SEpGqs0", duree: "24 min",
 };
 
 // Remplis ceci dès que la prochaine édition est annoncée.
@@ -41,38 +51,130 @@ const CRENEAUX = [
     debut: "2026-12-23T08:30:00+01:00", fin: "2026-12-23T13:30:00+01:00", confirme: false,
     video: "https://www.youtube.com/watch?v=RIYomAEHjpw" },
   { titre: "1re journée, après-midi", detail: "Deuxième groupe de 40 lutteurs",
-    debut: "2026-12-23T15:30:00+01:00", fin: "2026-12-23T20:00:00+01:00", confirme: false, video: "" },
+    debut: "2026-12-23T15:30:00+01:00", fin: "2026-12-23T20:00:00+01:00", confirme: false, video: "https://www.youtube.com/watch?v=j5T_YlU39-Q" },
   { titre: "2e journée, matin", detail: "De 40 à 20 lutteurs",
-    debut: "2026-12-24T08:30:00+01:00", fin: "2026-12-24T13:30:00+01:00", confirme: false, video: "" },
+    debut: "2026-12-24T08:30:00+01:00", fin: "2026-12-24T13:30:00+01:00", confirme: false, video: "https://www.youtube.com/watch?v=UU17HSLings" },
   { titre: "2e journée, après-midi", detail: "De 40 à 20 lutteurs",
-    debut: "2026-12-24T15:30:00+01:00", fin: "2026-12-24T20:00:00+01:00", confirme: false, video: "" },
+    debut: "2026-12-24T15:30:00+01:00", fin: "2026-12-24T20:00:00+01:00", confirme: false, video: "https://www.youtube.com/watch?v=w6eIovz4HPw" },
   { titre: "3e journée, matin", detail: "De 20 à 10 lutteurs",
-    debut: "2026-12-25T08:30:00+01:00", fin: "2026-12-25T13:30:00+01:00", confirme: false, video: "" },
+    debut: "2026-12-25T08:30:00+01:00", fin: "2026-12-25T13:30:00+01:00", confirme: false, video: "https://www.youtube.com/watch?v=xQE3xNADbmo" },
   { titre: "3e journée, après-midi", detail: "De 20 à 10 lutteurs",
-    debut: "2026-12-25T15:30:00+01:00", fin: "2026-12-25T20:00:00+01:00", confirme: false, video: "" },
+    debut: "2026-12-25T15:30:00+01:00", fin: "2026-12-25T20:00:00+01:00", confirme: false, video: "https://www.youtube.com/watch?v=snxazKoKXy0" },
   { titre: "4e journée, matin", detail: "Deux combats pour compléter les quarts",
-    debut: "2026-12-26T08:30:00+01:00", fin: "2026-12-26T13:30:00+01:00", confirme: false, video: "" },
+    debut: "2026-12-26T08:30:00+01:00", fin: "2026-12-26T13:30:00+01:00", confirme: false, video: "https://www.youtube.com/watch?v=LViUhAHZjV0" },
   { titre: "Quarts de finale", detail: "De 8 à 4 lutteurs",
-    debut: "2026-12-26T15:30:00+01:00", fin: "2026-12-26T20:00:00+01:00", confirme: false, video: "" },
-  { titre: "Demi-finales", detail: "De 4 à 2 lutteurs",
-    debut: "2026-12-27T08:30:00+01:00", fin: "2026-12-27T13:30:00+01:00", confirme: false, video: "" },
-  { titre: "Finale", detail: "Le sacre du Sarkin Kokowa",
-    debut: "2026-12-27T15:30:00+01:00", fin: "2026-12-27T20:00:00+01:00", confirme: false, video: "" },
+    debut: "2026-12-26T15:30:00+01:00", fin: "2026-12-26T20:00:00+01:00", confirme: false, video: "https://www.youtube.com/watch?v=Wyusdfuy8XI" },
+  { titre: "Demi-finales", detail: "Puis le combat pour la 3e place",
+    debut: "2026-12-27T08:00:00+01:00", fin: "2026-12-27T11:00:00+01:00", confirme: true, video: "https://www.youtube.com/watch?v=NtVGd_wznI0" },
+  { titre: "Finale", detail: "Aïbo Hassane bat Zakirou Zakari",
+    debut: "2026-12-27T11:00:00+01:00", fin: "2026-12-27T13:30:00+01:00", confirme: true, video: "https://www.youtube.com/watch?v=Av4-SEpGqs0" },
 ];
 
-const RESULTATS = [];
+// Sources : ANP, Le Sahel et la RTN. [vainqueur, battu, précision]
+const RESULTATS = [
+  { tour: "Finale", jour: "2026-12-27", majeur: true, note: "", combats: [
+    ["Aïbo Hassane", "Zakirou Zakari"],
+  ] },
+  { tour: "3e place", jour: "2026-12-27", majeur: true, note: "", combats: [
+    ["Mourtala Abdou", "Lawali Maïgari"],
+  ] },
+  { tour: "Demi-finales", jour: "2026-12-27", majeur: true, note: "", combats: [
+    ["Aïbo Hassane", "Lawali Maïgari", "2 min 48 s"],
+    ["Zakirou Zakari", "Mourtala Abdou", "3 min 40 s"],
+  ] },
+  { tour: "Quarts de finale", jour: "2026-12-26", majeur: true, note: "", combats: [
+    ["Aïbo Hassane", "Abdoulaye Tambaye"],
+    ["Zakirou Zakari", "Bello Illa"],
+    ["Lawali Maïgari", "Sadou Bagouma"],
+    ["Mourtala Abdou", "Moustapha Altinine"],
+  ] },
+  { tour: "4e journée, matin", jour: "2026-12-26", majeur: false, note: "Les six autres lutteurs invaincus étaient exemptés.", combats: [
+    ["Aïbo Hassane", "Issiakou Moussa", "36 s"],
+    ["Zakirou Zakari", "Kadri Abdou dit Issaka Issaka", "sur avertissement"],
+  ] },
+  { tour: "3e journée", jour: "2026-12-25", majeur: false, note: "Qualifiés de l'après-midi : Abdoulaye Tambaye, Aïbo Hassane, Mourtala Abdou, Sadou Bagouma et Issiakou Moussa. Le détail de ces combats n'a pas été publié.", combats: [
+    ["Zakirou Zakari", "Mansour Issa"],
+    ["Kadri Abdou dit Issaka Issaka", "Siradji Tahirou", "49 s"],
+    ["Moustapha Altinine", "Sitou Ibrahim", "39 s"],
+    ["Lawali Maïgari", "Ali Seyni", "3 min 20 s"],
+    ["Bello Illa", "Siradji Batouré"],
+  ] },
+  { tour: "2e journée", jour: "2026-12-24", majeur: false, note: "Kabirou Gali et Abdoul Salam Soumaila se sont aussi affrontés, mais les sources se contredisent sur le vainqueur.", combats: [
+    ["Lawali Maïgari", "Abba Ibrahim, champion 2024"],
+    ["Moustapha Altinine", "Noura Hassane, tenant du titre"],
+    ["Aïbo Hassane", "Sani Oumarou", "17 s"],
+    ["Siradji Batouré", "Massaoudou Zakari"],
+    ["Mansour Issa", "Salha Mamane", "aux avertissements"],
+    ["Bello Illa", "Tazdine Laminou"],
+    ["Zakirou Zakari", "Abdoul Wahid Tamakas", "55 s"],
+    ["Kadri Abdou dit Issaka Issaka", "Marwane Maman Bello"],
+    ["Ali Seyni", "Oumarou Abdou Hadi"],
+    ["Hamissou Hassane", "Matti Souley"],
+    ["Sadou Bagouma", "Assoumane Bizo"],
+    ["Mourtala Abdou", "Moutari Mamane"],
+    ["Abdoulaye Tambaye", "Roufay Goga"],
+    ["Issiakou Moussa", "Tsahirou Kalgo"],
+    ["Hassane Adamou", "Barham Zakou"],
+    ["Sitou Ibrahim", "Silaou Souley"],
+    ["Habibou Moussa", "Lawali Moussa"],
+    ["Nazifi Ibrahim", "Moussa Ousseini"],
+    ["Siradji Tahirou", "Ousseini Maharazou"],
+  ] },
+  { tour: "1re journée", jour: "2026-12-23", majeur: false, note: "Zakirou Zakari s'est aussi qualifié le matin. Le nom de son adversaire n'a pas été publié.", combats: [
+    ["Abba Ibrahim", "Hadi Abdou"],
+    ["Nazifi Ibrahim", "Ali Yaro"],
+    ["Lawali Moussa", "Abdourahamane Seydou", "18 s"],
+    ["Moussa Ousseini", "Baki Oumarou"],
+    ["Roufay Goga", "Tassiou Ibrahim"],
+    ["Siradji Tahirou", "Habibou Ado Jigo"],
+    ["Abdoul Wahid Tamakas", "Rabiou Abdou"],
+    ["Sitou Ibrahim", "Idi Yaro"],
+    ["Ousseini Maharazou", "Maman Ibrahim"],
+    ["Silaou Souley", "Lawali Abdou"],
+    ["Abdoulaye Tambaye", "Ali Ado"],
+    ["Kadri Abdou dit Issaka Issaka", "Abdourahamane Rabe"],
+    ["Sani Oumarou", "Lawali Oumarou"],
+    ["Massaoudou Zakari", "Hafissou Hassan"],
+    ["Issiakou Moussa", "Massoudou Issoufou"],
+    ["Habibou Moussa", "Tsahirou Mai Lele"],
+    ["Hassane Adamou", "Nouhou Sahabi"],
+    ["Moustapha Altinine", "Chaibou Argi", "disqualification"],
+    ["Abdoul Salam Soumaila", "Mamouda Issoufou"],
+    ["Marwane Maman Bello", "Ayouba Hassane"],
+    ["Barham Zakou", "Ousmane Hassan dit Janvier, ancien champion"],
+    ["Matti Souley", "Anass Adamou"],
+    ["Salha Mamane", "Hakilou Bouye"],
+    ["Oumarou Abdou Hadi", "Kamilou Lawan"],
+    ["Noura Hassane", "Aboubacar Soufiane"],
+    ["Assoumane Bizo", "Afissou Ayouba"],
+    ["Aïbo Hassane", "Ridouane Saidou"],
+    ["Lawali Maïgari", "Alio Oumarou"],
+    ["Mansour Issa", "Halirou Aminou"],
+    ["Sadou Bagouma", "Tassiou Souley"],
+    ["Siradji Batouré", "Sani Abou"],
+    ["Moutari Mamane", "Hamza Mahamadou"],
+    ["Bello Illa", "Idi Chaibou Nabagaoura"],
+    ["Mourtala Abdou", "Halirou Talatou"],
+    ["Hamissou Hassane", "Jamilou Bokoye"],
+    ["Tsahirou Kalgo", "Abdoul Aziz Chago Iyo"],
+    ["Kabirou Gali", "Abani Issoufou"],
+    ["Ali Seyni", "Abahidou Alio"],
+    ["Tazdine Laminou", "Hassane Moutari"],
+  ] },
+];
 
 const VIDEOS = [
+  { id: "Av4-SEpGqs0", titre: "Finale : Aïbo Hassane bat Zakirou Zakari", duree: "24 min" },
+  { id: "NEbFEJipl3I", titre: "3e place : Mourtala Abdou bat Lawali Maïgari", duree: "9 min" },
+  { id: "8p_a5yDGjCk", titre: "Demi-finale : Aïbo Hassane bat Lawali Maïgari", duree: "7 min" },
+  { id: "NtVGd_wznI0", titre: "Demi-finales, 3e place et finale en intégralité", duree: "4 h 22" },
+  { id: "Wyusdfuy8XI", titre: "Quarts de finale, Zinder 2026", duree: "2 h 06" },
   { id: "rT7rdJy4x3k", titre: "Cérémonie d'ouverture, Zinder 2026", duree: "2 h 49" },
-  { id: "RIYomAEHjpw", titre: "Combats de la matinée, Zinder 2026", duree: "11 min" },
-  { id: "i-Z16mV9eIs", titre: "Coup d'envoi du Sabre national à Zinder", duree: "12 min" },
-  { id: "kwdToFBT288", titre: "Arrivée des autorités à Zinder", duree: "5 min" },
-  { id: "Es9velPkGC0", titre: "Championnat national, Niamey, novembre 2026", duree: "1 h 21" },
-  { id: "Q2hsWZKL8DE", titre: "Kokowa d'Agadez 2025 : 3e place et finale", duree: "24 min" },
 ];
 
-// Palmarès : ANP (1975-2023, 2024, 2025). [année, vainqueur, région, ville si connue]
+// Palmarès : ANP (1975-2023, 2024, 2025, 2026). [année, vainqueur, région, ville si connue]
 const PALMARES = [
+  [2026, "Aïbo Hassane", "Maradi", "Zinder"],
   [2025, "Noura Hassane", "Tahoua", "Tahoua"],
   [2024, "Abba Ibrahim", "Niamey", "Dosso"],
   [2023, "Issaka Issaka", "Dosso", "Agadez"],

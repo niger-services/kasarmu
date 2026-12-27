@@ -1,8 +1,22 @@
+const texteProchaine = () => {
+  const p = PROCHAINE_EDITION;
+  return `<strong>${p.numero}e édition${p.ville ? ` à ${esc(p.ville)}` : ""}</strong>${p.dates ? esc(p.dates) : "Les dates et la ville hôte seront publiées dès leur annonce officielle."}`;
+};
+
+function vueChampion() {
+  const c = CHAMPION, titre = `Finale : ${c.nom} bat ${c.battu}`;
+  return `<div><h1>${esc(c.nom)}, roi des arènes ${EDITION.annee}</h1>
+      <p class="chapo">Le lutteur de ${esc(c.region)} a battu ${esc(c.battu)} en finale de la ${EDITION.numero}e édition du Sabre national, à ${esc(EDITION.ville)}. ${esc(c.texte)}</p>
+      <div class="actions"><button type="button" class="bouton" data-id="${c.video}" data-titre="${esc(titre)}">Revoir la finale</button><a class="bouton second" href="#resultats">Tous les résultats</a></div>
+      <p class="prochain">${texteProchaine()}</p></div>
+    <div class="arene"><button type="button" data-id="${c.video}" data-titre="${esc(titre)}"><img src="https://i.ytimg.com/vi/${c.video}/hq3.jpg" class="sacre" alt="Remise du sabre après la finale à ${esc(EDITION.ville)}" width="480" height="360"><span class="lire">Finale, ${esc(c.duree)}</span></button></div>`;
+}
+
 function vueAttente(prochain, now) {
-  const p = PROCHAINE_EDITION, [annee, nom, reg] = PALMARES[0];
+  const [annee, nom, reg] = PALMARES[0];
   const bloc = prochain
     ? `<strong>${esc(quand(prochain, now))}</strong>${esc(prochain.titre)}. ${esc(prochain.detail)}.`
-    : `<strong>${p.numero}e édition${p.ville ? ` à ${esc(p.ville)}` : ""}</strong>${p.dates ? esc(p.dates) : "Les dates et la ville hôte seront publiées dès leur annonce officielle."}`;
+    : texteProchaine();
   return `<div><h1>${prochain ? "Le Sabre national en direct de Zinder" : "Le Sabre national du Niger"}</h1>
       <p class="chapo">${prochain ? "Suivez les combats de la 47e édition du Kokowa à l'arène Langa-Langa, avec les images de la Radio Télévision du Niger."
         : `Revivez les combats du Kokowa et consultez le palmarès depuis 1975. Dernier champion enregistré : ${esc(nom)} (${esc(reg)}), en ${annee}.`}</p>
@@ -46,7 +60,7 @@ function afficherHaut() {
   dernierEtat = cle;
   signalerDirect(enCours);
   $("#haut").classList.toggle("session", !!enCours);
-  $("#haut-contenu").innerHTML = enCours ? vueSession(enCours) : vueAttente(prochain, now);
+  $("#haut-contenu").innerHTML = enCours ? vueSession(enCours) : !prochain && CHAMPION ? vueChampion() : vueAttente(prochain, now);
   afficherProgramme(now);
 }
 
@@ -65,9 +79,13 @@ function afficherProgramme(now) {
 }
 
 function afficherResultats() {
+  const combat = ([v, b, info]) => `<li><strong>${esc(v)}</strong> bat ${esc(b)}${info ? `<span>${esc(info)}</span>` : ""}</li>`;
+  const corps = (r) => `<ul class="resultats">${r.combats.map(combat).join("")}</ul>${r.note ? `<p class="petit">${esc(r.note)}</p>` : ""}`;
+  const jour = (r) => esc(jourTexte(new Date(r.jour + "T12:00:00+01:00")));
   $("#liste-resultats").innerHTML = RESULTATS.length
-    ? RESULTATS.map((r) => `<li><strong>${esc(r.vainqueur)}</strong> bat ${esc(r.battu)}<span>${esc(jourTexte(new Date(r.jour + "T12:00:00+01:00")))}</span></li>`).join("")
-    : `<li class="vide">Les résultats seront publiés ici après vérification.</li>`;
+    ? RESULTATS.map((r) => r.majeur ? `<section class="tour"><h3>${esc(r.tour)}</h3><p class="petit">${jour(r)}</p>${corps(r)}</section>`
+      : `<details class="tour"><summary>${esc(r.tour)}<span>${jour(r)}, ${r.combats.length} combats</span></summary>${corps(r)}</details>`).join("")
+    : `<p>Les résultats seront publiés ici après vérification.</p>`;
 }
 
 function afficherVideos() {
