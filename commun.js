@@ -76,6 +76,13 @@ function signalerDirect(seance) {
   document.title = enCours ? `🔴 Kokowa en direct | KASARMU` : titrePage;
 }
 
+const ligneActu = (a) => `<li><a href="${esc(a.lien)}" target="_blank" rel="noopener">${esc(a.titre)}</a>
+    <span>${esc(a.source)}, ${esc(jourTexte(new Date(a.date)))}</span></li>`;
+const texteMaj = () => {
+  const maj = new Date(ACTUALITES.maj);
+  return `Titres de l'Agence Nigérienne de Presse, du Sahel et de la RTN. Mise à jour : ${jourTexte(maj)} à ${heure(maj)}.`;
+};
+
 function afficherContact() {
   const { telephone, email } = ENTREPRISE;
   $("#coordonnees").innerHTML = `<div><dt>Téléphone</dt><dd><a href="tel:${telephone.replace(/\s/g, "")}">${esc(telephone)}</a></dd></div>

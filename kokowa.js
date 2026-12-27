@@ -135,7 +135,19 @@ $("#regions").addEventListener("click", (e) => {
 });
 $("#recherche").addEventListener("input", afficherLutteurs);
 
+// Les derniers titres sur la lutte d'abord, complétés par le reste de l'actualité.
+function afficherActus() {
+  // Si le fichier des actualités ne charge pas, on masque la rubrique sans bloquer la page.
+  if (typeof ACTUALITES === "undefined") { $("#actualites").hidden = true; return; }
+  const lutte = (a) => /kokowa|lutte traditionnelle|sabre national|lutteur/i.test(a.titre);
+  const titres = new Set(), uniques = ACTUALITES.articles.filter((a) => !titres.has(a.titre) && titres.add(a.titre));
+  const choix = [...uniques.filter(lutte).slice(0, 4), ...uniques.filter((a) => !lutte(a))].slice(0, 8);
+  $("#liste-actus").innerHTML = choix.map(ligneActu).join("");
+  $("#maj").textContent = texteMaj();
+}
+
 afficherHaut();
+afficherActus();
 afficherResultats();
 afficherVideos();
 afficherPalmares();

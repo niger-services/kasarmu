@@ -22,6 +22,9 @@ const ENTREPRISE = {
 // Code GoatCounter pour compter les visites, par exemple "kasarmu". Vide : rien n'est compté.
 const COMPTEUR = "kasarmu";
 
+// true : le site s'ouvre sur la page Kokowa. false : il s'ouvre sur l'accueil.
+const KOKOWA_PAR_DEFAUT = true;
+
 const EDITION = {
   numero: 47, annee: 2026, ville: "Zinder", arene: "Arène Langa-Langa",
   debut: "2026-12-22", fin: "2026-12-27",

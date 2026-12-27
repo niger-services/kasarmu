@@ -42,12 +42,10 @@ const PAS = 12;
 let filtre = "tout", nombre = PAS;
 function afficherActus() {
   const liste = ACTUALITES.articles.filter((a) => filtre === "tout" || a.sport);
-  $("#liste-actus").innerHTML = liste.slice(0, nombre).map((a) => `<li><a href="${esc(a.lien)}" target="_blank" rel="noopener">${esc(a.titre)}</a>
-    <span>${esc(a.source)}, ${esc(jourTexte(new Date(a.date)))}</span></li>`).join("") || `<li>Aucun titre récent dans cette rubrique.</li>`;
+  $("#liste-actus").innerHTML = liste.slice(0, nombre).map(ligneActu).join("") || `<li>Aucun titre récent dans cette rubrique.</li>`;
   $("#plus").hidden = liste.length <= nombre;
 }
-const maj = new Date(ACTUALITES.maj);
-$("#maj").textContent = `Titres de l'Agence Nigérienne de Presse et du Sahel. Mise à jour : ${jourTexte(maj)} à ${heure(maj)}.`;
+$("#maj").textContent = texteMaj();
 document.querySelector(".filtres").addEventListener("click", (e) => {
   const b = e.target.closest("button");
   if (!b) return;

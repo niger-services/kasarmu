@@ -1,263 +1,284 @@
 const ACTUALITES = {
- "maj": "2026-12-23T13:03:04.295381+00:00",
+ "maj": "2026-12-27T19:49:57.864243+00:00",
  "articles": [
   {
-   "titre": "Niger-Burkina/Distinction",
-   "lien": "https://anp.ne/niger-burkina-distinction/",
+   "titre": "Lutte traditionnelle : un moment opportun pour les commerçants et les conducteurs de taxi moto et tricycles",
+   "lien": "https://anp.ne/lutte-traditionnelle-un-moment-opportun-pour-les-commercants-et-les-conducteurs-de-taxi-moto-et-tricycles/",
    "source": "ANP",
-   "date": "2026-12-23T11:19:00+00:00",
+   "date": "2026-12-27T18:25:36+00:00",
    "sport": false
   },
   {
-   "titre": "Diffa : le ProDAF et le HCR renforcent l’autonomisation économique des femmes réfugiées à travers des équipements de production",
-   "lien": "https://anp.ne/diffa-le-prodaf-et-le-hcr-renforcent-lautonomisation-economique-des-femmes-refugiees-a-travers-des-equipements-de-production/",
+   "titre": "Tillabéri : Vulgarisation des nouveaux textes du Conseil national de la jeunesse auprès des acteurs régionaux",
+   "lien": "https://anp.ne/tillaberi-vulgarisation-des-nouveaux-textes-du-conseil-national-de-la-jeunesse-aupres-des-acteurs-regionaux/",
    "source": "ANP",
-   "date": "2026-12-23T11:15:44+00:00",
+   "date": "2026-12-27T18:19:06+00:00",
    "sport": false
   },
   {
-   "titre": "3eme Sommet de l’AES: Le Président Abdourahmane Tiani y prend part",
-   "lien": "https://anp.ne/le-president-abdourahmane-tiani-y-prend-part/",
+   "titre": "Zinder 47éme édition du Sabre National 2026: Les exposants de plusieurs régions valorisent les produits locaux à la foire.",
+   "lien": "https://anp.ne/zinder-47eme-edition-du-sabre-national-2026-les-exposants-de-plusieurs-regions-valorisent-les-produits-locaux-a-la-foire/",
    "source": "ANP",
-   "date": "2026-12-23T10:25:07+00:00",
-   "sport": false
-  },
-  {
-   "titre": "Ouverture à Zinder de la 47ème édition du sabre national kokowa (lutte traditionnelle)",
-   "lien": "https://anp.ne/ouverture-a-zinder-de-la-47eme-edition-du-sabre-national-kokowa-lutte-traditionnelle/",
-   "source": "ANP",
-   "date": "2026-12-23T09:52:18+00:00",
+   "date": "2026-12-27T18:14:41+00:00",
    "sport": true
   },
   {
-   "titre": "Ouverture officielle de la 47è édition du Sabre National Kokowa Zinder 2026 : C’est parti pour cinq jours de spectacle et de combats entre les gladiateurs des arènes du Niger",
-   "lien": "https://www.lesahel.org/ouverture-officielle-de-la-47e-edition-du-sabre-national-kokowa-zinder-2026-cest-parti-pour-cinq-jours-de-spectacle-et-de-combats-entre-les-gladiateurs-des-arenes-du-niger/",
-   "source": "Le Sahel",
-   "date": "2026-12-23T09:00:10+00:00",
+   "titre": "Sabre National Kokowa Zinder 2026: Aïbo Hassane nouveau roi des arènes",
+   "lien": "https://anp.ne/sabre-national-kokowa-zinder-2026-aibo-hassane-nouveau-roi-des-arenes/",
+   "source": "ANP",
+   "date": "2026-12-27T13:27:41+00:00",
    "sport": true
   },
   {
-   "titre": "Au Cabinet du Premier ministre : M. Ali Mahaman Lamine Zeine s’entretient avec le Secrétaire Exécutif de la CLCPRO",
-   "lien": "https://www.lesahel.org/au-cabinet-du-premier-ministre-m-ali-mahaman-lamine-zeine-sentretient-avec-le-secretaire-executif-de-la-clcpro/",
-   "source": "Le Sahel",
-   "date": "2026-12-23T08:43:45+00:00",
-   "sport": false
-  },
-  {
-   "titre": "Communiqués du Ministère de la Fonction Publique, du Travail et de l’Emploi",
-   "lien": "https://www.lesahel.org/communiques-du-ministere-de-la-fonction-publique-du-travail-et-de-lemploi-5/",
-   "source": "Le Sahel",
-   "date": "2026-12-23T08:43:19+00:00",
-   "sport": false
-  },
-  {
-   "titre": "3ème Session du Collège des Chefs d’Etat de l’AES : Arrivée du Président Abdourahamane Tiani à Ouagadougou",
-   "lien": "https://anp.ne/3eme-session-du-college-des-chefs-detat-de-laes-arrivee-du-president-abdourahamane-tiani-a-ouagadougou/",
+   "titre": "Kokowa Zinder 2026: Aïbo Hassane et Zakirou Zakari qualifiés pour la finale",
+   "lien": "https://anp.ne/kokowa-zinder-2026-aibo-hassane-et-zakirou-zakari-qualifies-pour-la-finale/",
    "source": "ANP",
-   "date": "2026-12-23T08:42:29+00:00",
-   "sport": false
-  },
-  {
-   "titre": "Message du ministre de la Refondation et de la Promotion des Valeurs Sociales à l’occasion du 3è anniversaire du départ du dernier soldat français du territoire nigérien : “aucun partenariat, aussi ancien ou stratégique soit-il, ne peut se construire durablement sans le respect de la souveraineté, de la volonté et de la dignité du peuple concerné”, declare M. Abdourahamane Oumarou",
-   "lien": "https://www.lesahel.org/message-du-ministre-de-la-refondation-et-de-la-promotion-des-valeurs-sociales-a-loccasion-du-3e-anniversaire-du-depart-du-dernier-soldat-francais-du-territoire-nigerien-aucun/",
-   "source": "Le Sahel",
-   "date": "2026-12-23T08:41:39+00:00",
-   "sport": false
-  },
-  {
-   "titre": "Réunion du Comité Technique National de Santé : Débat sur la revue conjointe annuelle des Plans d’Action Annuels (PAA) 2026 et Programmation des PAA 2027",
-   "lien": "https://www.lesahel.org/reunion-du-comite-technique-national-de-sante-debat-sur-la-revue-conjointe-annuelle-des-plans-daction-annuels-paa-2026-et-programmation-des-paa-2027/",
-   "source": "Le Sahel",
-   "date": "2026-12-23T08:41:34+00:00",
-   "sport": false
-  },
-  {
-   "titre": "AES : Le Président Tiani à la 3ème session ordinaire du Collège des Chefs d’Etat à Ouagadougou",
-   "lien": "https://anp.ne/aes-le-president-tiani-a-la-3eme-session-ordinaire-du-college-des-chefs-detat-a-ouagadougou/",
-   "source": "ANP",
-   "date": "2026-12-23T08:15:30+00:00",
-   "sport": false
-  },
-  {
-   "titre": "Forum national sur les sols et la restauration des terres : Connaissances scientifiques, savoirs locaux et engagement public pour des sols durables",
-   "lien": "https://www.lesahel.org/forum-national-sur-les-sols-et-la-restauration-des-terres-connaissances-scientifiques-savoirs-locaux-et-engagement-public-pour-des-sols-durables/",
-   "source": "Le Sahel",
-   "date": "2026-12-23T08:09:57+00:00",
-   "sport": false
-  },
-  {
-   "titre": "3ᵉ Sommet des Chefs d’État de l’AES",
-   "lien": "https://anp.ne/3%e1%b5%89-sommet-des-chefs-detat-de-laes/",
-   "source": "ANP",
-   "date": "2026-12-23T06:30:00+00:00",
-   "sport": false
-  },
-  {
-   "titre": "Le Ministre en charge des sport lance la 47ème édition du Sabre national Kokowa Zinder 2026",
-   "lien": "https://anp.ne/le-ministre-en-charge-des-sport-lance-la-47eme-edition-du-sabre-national-kokowa-zinder-2026/",
-   "source": "ANP",
-   "date": "2026-12-22T22:00:35+00:00",
+   "date": "2026-12-27T10:51:16+00:00",
    "sport": true
   },
   {
-   "titre": "Diffa : les biofertilisants locaux, une alternative durable pour améliorer la fertilité des sols et réduire les coûts de production agricole",
-   "lien": "https://anp.ne/diffa-les-biofertilisants-locaux-une-alternative-durable-pour-ameliorer-la-fertilite-des-sols-et-reduire-les-couts-de-production-agricole/",
+   "titre": "Plan d’Investissement Annuel 2026 de la Commune d’Allakaye : D’importants investissements réalisés en faveur du développement local",
+   "lien": "https://anp.ne/plan-dinvestissement-annuel-2026-de-la-commune-dallakaye-dimportants-investissements-realises-en-faveur-du-developpement-local/",
    "source": "ANP",
-   "date": "2026-12-22T21:37:03+00:00",
+   "date": "2026-12-27T10:47:24+00:00",
    "sport": false
   },
   {
-   "titre": "47ème édition de KOKOWA à Zinder : le Ministre des sports Sidi Mohamed loue le nouveau code en vigueur et appelle les acteurs à plus de responsabilité",
-   "lien": "https://anp.ne/47eme-edition-de-kokowa-a-zinder-le-ministre-des-sports-sidi-mohamed-loue-le-nouveau-code-en-vigueur-et-appelle-les-acteurs-a-plus-de-responsabilite/",
+   "titre": "Campagne Numérique de Vaccination au Niger",
+   "lien": "https://anp.ne/campagne-numerique-de-vaccination-au-niger-4/",
    "source": "ANP",
-   "date": "2026-12-22T21:31:23+00:00",
-   "sport": true
-  },
-  {
-   "titre": "Mainé-Soroa (Diffa) : un accord scellé entre agriculteurs et éleveurs pour prévenir les conflits autour de l’enclave de Dadariya",
-   "lien": "https://anp.ne/maine-soroa-diffa-un-accord-scelle-entre-agriculteurs-et-eleveurs-pour-prevenir-les-conflits-autour-de-lenclave-de-dadariya/",
-   "source": "ANP",
-   "date": "2026-12-22T19:41:50+00:00",
+   "date": "2026-12-27T06:30:00+00:00",
    "sport": false
   },
   {
-   "titre": "Le cadre de concertation des acteurs intervenant dans l’adaptation au changement climatique tient sa 17e rencontre annuelle à Maradi",
-   "lien": "https://anp.ne/le-cadre-de-concertation-des-acteurs-intervenant-dans-ladaptation-au-changement-climatique-tient-sa-17e-rencontre-annuelle-a-maradi/",
+   "titre": "4ème journée du Sabre National Kokowa 2026 : 4 invaincus après les combats de la soirée",
+   "lien": "https://anp.ne/4eme-journee-du-sabre-national-kokowa-2026-4-invaincus-apres-les-combats-de-la-soiree/",
    "source": "ANP",
-   "date": "2026-12-22T19:40:13+00:00",
+   "date": "2026-12-26T22:34:24+00:00",
+   "sport": true
+  },
+  {
+   "titre": "Sabre National Kokowa Zinder 2026: les Demi finales et la Grande finale programmées exceptionnellement en matinée ce dimanche",
+   "lien": "https://anp.ne/sabre-national-kokowa-zinder-2026-les-demi-finales-et-la-grande-finale-programmees-exceptionnellement-en-matinee-ce-dimanche/",
+   "source": "ANP",
+   "date": "2026-12-26T22:33:22+00:00",
+   "sport": true
+  },
+  {
+   "titre": "L’artiste et musicien Ali ATCHIBILI célèbre 25 ans de Carrière par un concert à la Maison de la Culture de Zinder",
+   "lien": "https://anp.ne/lartiste-et-musicien-ali-atchibili-celebre-25-ans-de-carriere-par-un-concert-a-la-maison-de-la-culture-de-zinder/",
+   "source": "ANP",
+   "date": "2026-12-26T20:42:25+00:00",
    "sport": false
   },
   {
-   "titre": "Clôture de la 3è édition du concours national de théâtre et d’humour ‘’Kara da Kiyashi’’ : Agadez et Diffa remportent les premiers prix",
-   "lien": "https://www.lesahel.org/cloture-de-la-3e-edition-du-concours-national-de-theatre-et-dhumour-kara-da-kiyashi-agadez-et-diffa-remportent-les-premiers-prix/",
+   "titre": "4e journée du Sabre national Kokowa Zinder 2026 : Issaka Issaka éliminé, Aibo Hassane renverse Issiakou Moussa",
+   "lien": "https://www.lesahel.org/4e-journee-du-sabre-national-kokowa-zinder-2026-issaka-issaka-elimine-aibo-hassane-renverse-issiakou-moussa/",
    "source": "Le Sahel",
-   "date": "2026-12-22T19:39:38+00:00",
+   "date": "2026-12-26T17:25:43+00:00",
+   "sport": true
+  },
+  {
+   "titre": "Coopération/AES: le Premier ministre malien au Niger pour suivre la finale de la 47è édition du Sabre National Kokowa",
+   "lien": "https://www.lesahel.org/cooperation-aes-le-premier-ministre-malien-au-niger-pour-suivre-la-finale-de-la-47e-edition-du-sabre-national-kokowa/",
+   "source": "Le Sahel",
+   "date": "2026-12-26T17:01:17+00:00",
+   "sport": true
+  },
+  {
+   "titre": "Lancement des travaux de parachèvement de l’Abattoir Frigorifique Régional Intégré (AFRIM) de Maradi",
+   "lien": "https://anp.ne/lancement-des-travaux-de-parachevement-de-labattoir-frigorifique-regional-integre-afrim-de-maradi/",
+   "source": "ANP",
+   "date": "2026-12-26T16:57:10+00:00",
    "sport": false
   },
   {
-   "titre": "Maradi : Ouverture d’un atelier national de formation des prescripteurs de la Mutuelle de santé de la Garde nationale et de la Police nationale",
-   "lien": "https://anp.ne/maradi-ouverture-dun-atelier-national-de-formation-des-prescripteurs-de-la-mutuelle-de-sante-de-la-garde-nationale-et-de-la-police-nationale/",
+   "titre": "47eme édition du Sabre national Kokowa Zinder 2026 : l’ancien Roi des Arènes Issaka Issaka éliminé de la course",
+   "lien": "https://anp.ne/47eme-edition-du-sabre-national-kokowa-zinder-2026-lancien-roi-des-arenes-issaka-issaka-elimine-de-la-course/",
    "source": "ANP",
-   "date": "2026-12-22T18:17:53+00:00",
+   "date": "2026-12-26T16:32:11+00:00",
+   "sport": true
+  },
+  {
+   "titre": "Lacement à Agadez des activités du Camp Régional Climat",
+   "lien": "https://anp.ne/lacement-a-agadez-des-activites-du-camp-regional-climat/",
+   "source": "ANP",
+   "date": "2026-12-26T12:06:30+00:00",
    "sport": false
   },
   {
-   "titre": "KOKOWA Zinder 2026: La liste des 80 lutteurs en lice pour la 1ère journée du sabre national dévoilée",
-   "lien": "https://anp.ne/kokowa-zinder-2026-la-liste-des-80-lutteurs-en-lice-pour-la-1ere-journee-du-sabre-national-devoilee/",
+   "titre": "Lancement à Dosso du Championnat national de basketball dénommé « Trophée de la Nation, Acte II »",
+   "lien": "https://anp.ne/lancement-a-dosso-du-championnat-national-de-basketball-denomme-trophee-de-la-nation-acte-ii/",
    "source": "ANP",
-   "date": "2026-12-22T18:13:00+00:00",
+   "date": "2026-12-26T12:01:59+00:00",
    "sport": true
   },
   {
-   "titre": "Tahoua : Ouverture à Tabalak d’un forum intercommunal sur la gestion des ressources naturelles partagées et la cohésion sociale",
-   "lien": "https://anp.ne/tahoua-ouverture-a-tabalak-dun-forum-intercommunal-sur-la-gestion-des-ressources-naturelles-partagees-et-la-cohesion-sociale/",
+   "titre": "Kokowa 2026 (lutte traditionnelle) : Arrivée au Niger du Premier ministre malien pour prendre part à la finale du dimanche",
+   "lien": "https://anp.ne/kokowa-2026-lutte-traditionnelle-arrivee-au-niger-du-premier-ministre-malien-pour-prendre-part-a-la-finale-du-dimanche/",
    "source": "ANP",
-   "date": "2026-12-22T18:08:13+00:00",
+   "date": "2026-12-26T11:23:54+00:00",
+   "sport": true
+  },
+  {
+   "titre": "Campagne Numérique de Vaccination au Niger",
+   "lien": "https://anp.ne/campagne-numerique-de-vaccination-au-niger-3/",
+   "source": "ANP",
+   "date": "2026-12-26T06:30:00+00:00",
    "sport": false
   },
   {
-   "titre": "Zinder 47è édition du Sabre National kokowa: Le Ministre de la jeunesse des sports et de la culture préside la réunion technique et le tirage au sort des combats",
-   "lien": "https://anp.ne/zinder-47e-edition-du-sabre-national-kokowa-le-ministre-de-la-jeunesse-des-sports-et-de-la-culture-preside-la-reunion-technique-et-le-tirage-au-sort-des-combats/",
+   "titre": "Coopération militaire Niger-Algérie : vers un renforcement de la coordination et des dispositifs sécuritaires aux frontières",
+   "lien": "https://anp.ne/cooperation-militaire-niger-algerie-vers-un-renforcement-de-la-coordination-et-des-dispositifs-securitaires-aux-frontieres/",
    "source": "ANP",
-   "date": "2026-12-22T18:06:37+00:00",
-   "sport": true
-  },
-  {
-   "titre": "47è édition du Sabre national « kokowa » Zinder 2026 : arrivée de plusieurs hautes personnalités dans la capitale du Damagaram",
-   "lien": "https://www.lesahel.org/47e-edition-du-sabre-national-kokowa-zinder-2026-arrivee-de-plusieurs-hautes-personnalites-dans-la-capitale-du-damagaram/",
-   "source": "Le Sahel",
-   "date": "2026-12-22T16:11:02+00:00",
-   "sport": true
-  },
-  {
-   "titre": "68ᵉ anniversaire de la République : Les Nigériens des États-Unis célèbrent l’événement sous le signe de l’unité et de la fraternité",
-   "lien": "https://anp.ne/68%e1%b5%89-anniversaire-de-la-republique-les-nigeriens-des-etats-unis-celebrent-levenement-sous-le-signe-de-lunite-et-de-la-fraternite/",
-   "source": "ANP",
-   "date": "2026-12-22T12:02:11+00:00",
+   "date": "2026-12-25T20:03:41+00:00",
    "sport": false
   },
   {
-   "titre": "Clôture de la 3è édition du Concours national de Théâtre et l’humour «KARA DA KIYACHI»",
-   "lien": "https://anp.ne/cloture-de-la-3e-edition-du-concours-national-de-theatre-et-lhumour-kara-da-kiyachi/",
+   "titre": "Diffa : Assaga, les populations et les autorités unissent leurs prières pour la paix et la cohésion sociale au Niger",
+   "lien": "https://anp.ne/diffa-assaga-les-populations-et-les-autorites-unissent-leurs-prieres-pour-la-paix-et-la-cohesion-sociale-au-niger/",
    "source": "ANP",
-   "date": "2026-12-22T11:56:38+00:00",
+   "date": "2026-12-25T19:57:16+00:00",
    "sport": false
   },
   {
-   "titre": "Mise en œuvre de la feuille de route de l’An 2 de l’AES : D’importantes avancées enregistrées dans les trois piliers de la Confédération",
-   "lien": "https://anp.ne/mise-en-oeuvre-de-la-feuille-de-route-de-lan-2-de-laes-dimportantes-avancees-enregistrees-dans-les-trois-piliers-de-la-confederation/",
+   "titre": "3ème journée Kokowa Zinder 2026 : 5 lutteurs se qualifient pour la 4ème journée à l’issue des combats de la soirée",
+   "lien": "https://anp.ne/3eme-journee-kokowa-zinder-2026-5-lutteurs-se-qualifient-pour-la-4eme-journee-a-lissue-des-combats-de-la-soiree/",
    "source": "ANP",
-   "date": "2026-12-22T10:17:42+00:00",
-   "sport": false
-  },
-  {
-   "titre": "47è édition du Sabre National de lutte traditionnelle « Kokowa » Zinder 2026 : Le Damagaram inaugure une nouvelle ère pour les compétitions du sport roi au Niger",
-   "lien": "https://www.lesahel.org/47e-edition-du-sabre-national-de-lutte-traditionnelle-kokowa-zinder-2026-le-damagaram-inaugure-une-nouvelle-ere-pour-les-competitions-du-sport-roi-au-niger/",
-   "source": "Le Sahel",
-   "date": "2026-12-22T08:41:09+00:00",
+   "date": "2026-12-25T19:34:17+00:00",
    "sport": true
   },
   {
-   "titre": "Dosso : Intronisation de deux nouveaux dignitaires à la cour du sultan Djermakoye Amadou Sounna Seydou",
-   "lien": "https://www.lesahel.org/dosso-intronisation-de-deux-nouveaux-dignitaires-a-la-cour-du-sultan-djermakoye-amadou-sounna-seydou/",
-   "source": "Le Sahel",
-   "date": "2026-12-22T08:37:47+00:00",
-   "sport": false
-  },
-  {
-   "titre": "11è édition du championnat d’athlétisme des FAN : Le sport militaire au cœur de l’unité nationale et de la cohésion sociale",
-   "lien": "https://www.lesahel.org/11e-edition-du-championnat-dathletisme-des-fan-le-sport-militaire-au-coeur-de-lunite-nationale-et-de-la-cohesion-sociale/",
-   "source": "Le Sahel",
-   "date": "2026-12-22T08:34:21+00:00",
-   "sport": true
-  },
-  {
-   "titre": "68è édition de la Course hippique : L’écurie Macha Allahou de Sokoto remporte le Gand Prix du Président de la République",
-   "lien": "https://www.lesahel.org/68e-edition-de-la-course-hippique-lecurie-macha-allahou-de-sokoto-remporte-le-gand-prix-du-president-de-la-republique/",
-   "source": "Le Sahel",
-   "date": "2026-12-22T08:06:49+00:00",
-   "sport": true
-  },
-  {
-   "titre": "Zinder sous la ferveur populaire et la fièvre du Kokowa : la population, impatiente, déjà prête à vibrer au rythme des combats",
-   "lien": "https://www.lesahel.org/zinder-sous-la-ferveur-populaire-et-la-fievre-du-kokowa-la-population-impatiente-deja-prete-a-vibrer-au-rythme-des-combats/",
-   "source": "Le Sahel",
-   "date": "2026-12-21T21:38:44+00:00",
-   "sport": true
-  },
-  {
-   "titre": "Kokowa 2026 : l’arène Langa-Langa de Zinder fait peau neuve et se prépare à accueillir la 47è édition du Sabre national",
-   "lien": "https://www.lesahel.org/kokowa-2026-larene-langa-langa-de-zinder-fait-peau-neuve-et-se-prepare-a-accueillir-la-47e-edition-du-sabre-national/",
-   "source": "Le Sahel",
-   "date": "2026-12-21T21:32:49+00:00",
-   "sport": true
-  },
-  {
-   "titre": "Tahoua : Le DREN visite le bloc de l’école primaire Koufan Tahoua 1 dans le cadre de l’initiative « Une semaine, une école »",
-   "lien": "https://anp.ne/tahoua-le-dren-visite-le-bloc-de-lecole-primaire-koufan-tahoua-1-dans-le-cadre-de-linitiative-une-semaine-une-ecole/",
+   "titre": "Niamey : Le Président Abdourahamane Tiani reçoit le Ministre délégué auprès du Ministre de la défense, Chef d’Etat major de l’armée nationale populaire d’Algérie",
+   "lien": "https://anp.ne/niamey-le-president-abdourahamane-tiani-recoit-le-ministre-delegue-aupres-du-ministre-de-la-defense-chef-detat-major-de-larmee-nationale-populaire-dalgerie/",
    "source": "ANP",
-   "date": "2026-12-21T19:45:25+00:00",
+   "date": "2026-12-25T14:44:52+00:00",
    "sport": false
   },
   {
-   "titre": "Agadez : Clôture du tournoi commémoratif du 7è anniversaire de l’Académie Sultanat Football de l’Aïr",
-   "lien": "https://www.lesahel.org/agadez-cloture-du-tournoi-commemoratif-du-7e-anniversaire-de-lacademie-sultanat-football-de-lair/",
+   "titre": "À la Présidence de la République : le Chef de l’Etat reçoit le ministre algérien de la Défense en visite de travail au Niger",
+   "lien": "https://www.lesahel.org/a-la-presidence-de-la-republique-le-chef-de-letat-recoit-le-ministre-algerien-de-la-defense-en-visite-de-travail-au-niger/",
    "source": "Le Sahel",
-   "date": "2026-12-21T08:52:39+00:00",
+   "date": "2026-12-25T14:19:55+00:00",
+   "sport": false
+  },
+  {
+   "titre": "À la Présidence de la République : le Chef de l’Etat reçoit le ministre algérien de la Défense en visite de travail au Niger",
+   "lien": "https://news.rtn.ne/niamey-tiani-recoit-said-chanegriha/",
+   "source": "RTN",
+   "date": "2026-12-25T14:19:55+00:00",
+   "sport": false
+  },
+  {
+   "titre": "3è journée de Kokowa Zinder 2026 : les favoris Kakirou Zakari, Kadri Abdou assurent, des outsiders créent la surprise !",
+   "lien": "https://www.lesahel.org/3e-journee-de-kokowa-zinder-2026-les-favoris-kakirou-zakari-kadri-abdou-assurent-des-outsiders-creent-la-surprise/",
+   "source": "Le Sahel",
+   "date": "2026-12-25T14:16:24+00:00",
    "sport": true
   },
   {
-   "titre": "Zinder/47è Sabre national Kokowa 2026 : Le ministre Sidi Mohamed Al Mahamoud visite les sites d’hébergement",
-   "lien": "https://www.lesahel.org/zinder-47e-sabre-national-kokowa-2026-le-ministre-sidi-mohamed-al-mahamoud-visite-les-sites-dhebergement/",
-   "source": "Le Sahel",
-   "date": "2026-12-21T08:48:19+00:00",
+   "titre": "3è journée de Kokowa Zinder 2026 : les favoris Kakirou Zakari, Kadri Abdou assurent, des outsiders créent la surprise !",
+   "lien": "https://news.rtn.ne/kokowa-a-zinder-les-favoris-tiennent-bon-97127/",
+   "source": "RTN",
+   "date": "2026-12-25T14:16:24+00:00",
    "sport": true
   },
   {
-   "titre": "L’AS EFITAL double championne de la première édition de la Coupe du gouverneur en handball",
-   "lien": "https://www.lesahel.org/las-efital-double-championne-de-la-premiere-edition-de-la-coupe-du-gouverneur-en-handball/",
+   "titre": "2e journée du Sabre national Kokowa Zinder 2026 : deux anciens champions, Abba Ibrahim et Noura Hassane éliminés",
+   "lien": "https://www.lesahel.org/2e-journee-du-sabre-national-kokowa-zinder-2026-deux-anciens-champions-abba-ibrahim-et-noura-hassane-elimines/",
    "source": "Le Sahel",
-   "date": "2026-12-21T08:47:07+00:00",
+   "date": "2026-12-24T18:27:23+00:00",
+   "sport": true
+  },
+  {
+   "titre": "2e journée du Sabre national Kokowa Zinder 2026 : deux anciens champions, Abba Ibrahim et Noura Hassane éliminés",
+   "lien": "https://news.rtn.ne/deux-anciens-champions-sortent-du-sabre-national-97121/",
+   "source": "RTN",
+   "date": "2026-12-24T18:27:23+00:00",
+   "sport": true
+  },
+  {
+   "titre": "3ème Session du Collège des Chefs d’Etat de l’AES : Le Président Abdourahamane Tiani, nouveau Président en exercice de la Confédération",
+   "lien": "https://www.lesahel.org/3eme-session-du-college-des-chefs-detat-de-laes-le-president-abdourahamane-tiani-nouveau-president-en-exercice-de-la-confederation/",
+   "source": "Le Sahel",
+   "date": "2026-12-24T09:45:40+00:00",
+   "sport": false
+  },
+  {
+   "titre": "3ème Session du Collège des Chefs d’Etat de l’AES : Le Président Abdourahamane Tiani, nouveau Président en exercice de la Confédération",
+   "lien": "https://news.rtn.ne/la-presidence-de-laes-revient-au-niger-97116/",
+   "source": "RTN",
+   "date": "2026-12-24T09:45:40+00:00",
+   "sport": false
+  },
+  {
+   "titre": "Rencontre du Président Abdourahamane Tiani avec la diaspora nigérienne du Burkina Faso : Un échange franc sur fond de responsabilité partagée",
+   "lien": "https://www.lesahel.org/rencontre-du-president-abdourahamane-tiani-avec-la-diaspora-nigerienne-du-burkina-faso-un-echange-franc-sur-fond-de-responsabilite-partagee/",
+   "source": "Le Sahel",
+   "date": "2026-12-24T09:43:02+00:00",
+   "sport": false
+  },
+  {
+   "titre": "Rencontre du Président Abdourahamane Tiani avec la diaspora nigérienne du Burkina Faso : Un échange franc sur fond de responsabilité partagée",
+   "lien": "https://news.rtn.ne/tiani-dialogue-avec-les-nigeriens-du-burkina-faso-97112/",
+   "source": "RTN",
+   "date": "2026-12-24T09:43:02+00:00",
+   "sport": false
+  },
+  {
+   "titre": "3ème Session du Collège des Chefs d’Etat de l’AES : Les Chefs d’Etat entérinent des nouveaux instruments juridiques de la Confédération",
+   "lien": "https://www.lesahel.org/3eme-session-du-college-des-chefs-detat-de-laes-les-chefs-detat-enterinent-des-nouveaux-instruments-juridiques-de-la-confederation/",
+   "source": "Le Sahel",
+   "date": "2026-12-24T09:37:17+00:00",
+   "sport": false
+  },
+  {
+   "titre": "3ème Session du Collège des Chefs d’Etat de l’AES : Les Chefs d’Etat entérinent des nouveaux instruments juridiques de la Confédération",
+   "lien": "https://news.rtn.ne/de-nouveaux-textes-pour-la-confederation-du-sahel-97109/",
+   "source": "RTN",
+   "date": "2026-12-24T09:37:17+00:00",
+   "sport": false
+  },
+  {
+   "titre": "Discours du Président de la République du Niger à l’ouverture de la 3ème Session ordinaire du Collège des Chefs d’État de la Confédération AES: « L’AES est un symbole de dignité et d’espoir pour une Afrique libre, maîtresse de ses ressources et de son destin »",
+   "lien": "https://www.lesahel.org/discours-du-president-de-la-republique-du-niger-a-louverture-de-la-3eme-session-ordinaire-du-college-des-chefs-detat-de-la-confederation-aes-laes-est-un-symbole-de-d/",
+   "source": "Le Sahel",
+   "date": "2026-12-24T09:32:07+00:00",
+   "sport": false
+  },
+  {
+   "titre": "Discours du Président de la République du Niger à l’ouverture de la 3ème Session ordinaire du Collège des Chefs d’État de la Confédération AES: « L’AES est un symbole de dignité et d’espoir pour une Afrique libre, maîtresse de ses ressources et de son destin »",
+   "lien": "https://news.rtn.ne/le-discours-du-niger-a-louverture-du-sommet-de-laes-97101/",
+   "source": "RTN",
+   "date": "2026-12-24T09:32:07+00:00",
+   "sport": false
+  },
+  {
+   "titre": "Communiqué final de la troisième session ordinaire du Collège des Chefs d’Etat de la Confédération des Etats du Sahel (AES)",
+   "lien": "https://www.lesahel.org/communique-final-de-la-troisieme-session-ordinaire-du-college-des-chefs-detat-de-la-confederation-des-etats-du-sahel-aes/",
+   "source": "Le Sahel",
+   "date": "2026-12-24T09:28:27+00:00",
+   "sport": false
+  },
+  {
+   "titre": "Communiqué final de la troisième session ordinaire du Collège des Chefs d’Etat de la Confédération des Etats du Sahel (AES)",
+   "lien": "https://news.rtn.ne/sommet-de-ouagadougou-le-communique-des-trois-etats-97099/",
+   "source": "RTN",
+   "date": "2026-12-24T09:28:27+00:00",
+   "sport": false
+  },
+  {
+   "titre": "Les hostilités du Sabre National Kokowa Zinder 2026 sont lancées à l’arène Langa Langa : Sur les 80 lutteurs, 40 passent pour la 2e journée dont Issaka Issaka, Abba Ibrahim, Aibo Hassan et Zakirou Zakari",
+   "lien": "https://www.lesahel.org/les-hostilites-du-sabre-national-kokowa-zinder-2026-sont-lancees-a-larene-langa-langa-sur-les-80-lutteurs-40-passent-pour-la-2e-journee-dont-issaka-issaka-abba-ibrahim-aibo-hassan-e/",
+   "source": "Le Sahel",
+   "date": "2026-12-24T09:17:06+00:00",
+   "sport": true
+  },
+  {
+   "titre": "Les hostilités du Sabre National Kokowa Zinder 2026 sont lancées à l’arène Langa Langa : Sur les 80 lutteurs, 40 passent pour la 2e journée dont Issaka Issaka, Abba Ibrahim, Aibo Hassan et Zakirou Zakari",
+   "lien": "https://news.rtn.ne/kokowa-la-moitie-des-lutteurs-franchit-le-premier-tour-97094/",
+   "source": "RTN",
+   "date": "2026-12-24T09:17:06+00:00",
    "sport": true
   }
  ]
